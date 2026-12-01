@@ -9,6 +9,7 @@ function MovieForm() {
 
   const [movie, setMovie] = useState({
     name: "",
+    director: "",
     description: "",
     year: "",
     rating: "",
@@ -27,6 +28,7 @@ function MovieForm() {
 
         setMovie({
           name: movieData.name || "",
+          director: movieData.director || "",
           description: movieData.description || "",
           year: movieData.year || "",
           rating: movieData.rating || "",
@@ -70,6 +72,7 @@ function MovieForm() {
 
     const formData = new FormData();
     formData.append("name", movie.name);
+    formData.append("director", movie.director);
     formData.append("description", movie.description);
     formData.append("year", movie.year);
     formData.append("rating", movie.rating);
@@ -102,6 +105,13 @@ function MovieForm() {
                   name="name"
                   placeholder="Name"
                   value={movie.name || ""}
+                  onChange={handleChange}
+                />
+                <input
+                  className="form-control mb-2"
+                  name="director"
+                  placeholder="Director"
+                  value={movie.director || ""}
                   onChange={handleChange}
                 />
                 <input

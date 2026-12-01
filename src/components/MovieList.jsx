@@ -52,6 +52,7 @@ function MovieList() {
             <thead>
               <tr>
                 <th>Name</th>
+                <th>Director</th>
                 <th>Description</th>
                 <th>Image</th>
                 <th>Year</th>
@@ -63,6 +64,7 @@ function MovieList() {
               {movies.map((movie) => (
                 <tr key={movie.pk}>
                   <td>{movie.name}</td>
+                  <td>{movie.director}</td>
                   <td>{movie.description}</td>
                   <td className="movie-image">
                     {movie.movie_image ? (
